@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Debashis Das — Portfolio</title>
+  <meta name="description" content="Personal portfolio — Projects, skills, experience." />
+
+  <style>
+    /* =====================
+       Variables & Theme
+       ===================== */
+    :root{
+      --bg:#ffffff;
+      --card:#f6f7fb;
+      --text:#0b1220;
+      --muted:#475569;
+      --accent:#00b5b5;
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      --shadow: 0 6px 18px rgba(11,18,32,0.08);
+      --max-width:1100px;
+    }
+    [data-theme="dark"]{
+      --bg:#071024;
+      --card: rgba(255,255,255,0.03);
+      --text:#ffffff;
+      --muted:#93a6c0;
+      --accent:##00b5b5;
+      --glass: rgba(255,255,255,0.04);
+      --shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    /* =====================
+       Base
+       ===================== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg), #f5f8ff 1200px);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 20px;
+      transition:background .3s ease, color .3s ease;
+    }
+    .container{max-width:var(--max-width);margin:0 auto}
+
+    /* =====================
+       Header / Nav
+       ===================== */ 
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow)}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--text)}
+    .controls{display:flex;gap:12px;align-items:center}
+
+    /* Toggle */
+    .toggle{display:inline-flex;align-items:center;background:var(--card);padding:6px;border-radius:999px;gap:6px;box-shadow:var(--shadow)}
+    .toggle button{all:unset;cursor:pointer;padding:6px;border-radius:999px}
+
+    /* =====================
+       Hero
+       ===================== */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:40px}
+    .hero-card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    h1{font-size:28px;margin:0 0 10px}
+    p.lead{margin:0;color:var(--muted)}
+    .type{color:var(--accent);font-weight:700}
+    .cta{display:inline-block;margin-top:16px;padding:10px 14px;border-radius:10px;text-decoration:none;background:linear-gradient(90deg,var(--accent),#7c3aed);color:white;font-weight:700}
+
+    /* Avatar */
+    .avatar{width:100%;height:100%;border-radius:14px;background:linear-gradient(135deg,#e6f0ff,#fff);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800;font-size:18px}
+
+    /* =====================
+       Sections
+       ===================== */
+    section{margin-bottom:36px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-title{font-weight:800}
+
+    /* Cards grid */
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* Skills */
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{padding:8px 10px;border-radius:999px;background:var(--glass);font-weight:600;color:var(--muted)}
+
+    /* Projects */
+    .project{display:flex;flex-direction:column;height:100%;gap:12px}
+    .project .meta{font-weight:700}
+    .project .desc{color:var(--muted);flex:1}
+    .project .links{display:flex;gap:8px}
+    .btn{padding:8px 10px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn.outline{border:1px solid rgba(0,0,0,0.06);background:transparent}
+
+    /* Experience / Education timeline */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .timeline-item{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:10px;height:10px;border-radius:999px;background:var(--accent);margin-top:6px}
+    .role{font-weight:700}
+
+    /* Testimonials */
+    .testimonial{display:flex;gap:12px;align-items:center}
+    .quote{font-style:italic;color:var(--muted)}
+
+    /* Contact */
+    form{display:grid;gap:8px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(0, 69, 65, 0.397);background:transparent;color:var(--text)}
+    textarea{min-height:100px}
+
+    /* Footer */
+    footer{text-align:center;color:var(--muted);padding:20px 0}
+
+    /* Small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      nav{display:none}
+      header{gap:12px}
+      .grid.cols-3{grid-template-columns:1fr}
+    }
+
+    /* Simple entrance animations */
+    .fade-up{opacity:0;transform:translateY(8px);animation:fadeUp .6s forwards}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* Project hover */
+    .project-card{transition:transform .28s ease, box-shadow .28s ease}
+    .project-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(2,6,23,0.18)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><img src="assets/logo.jpg" width="60px" height="60px" style="border-radius: 10px" alt="DD"></div>
+        <div>
+          <div style="font-weight:800">Debashis DAS</div>
+          <div style="font-size:12px;color:var(--muted)">Software Developer • Web & Mobile</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="controls">
+        <div class="toggle" aria-hidden="true">
+          <button id="theme-toggle" title="Toggle theme">🌙</button>
+        </div>
+        <a class="btn" id="resume-link" href="/assets/resume.pdf" download>Download Resume</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main id="home" class="hero">
+      <section class="hero-card fade-up">
+        <h1>Hi, I'm <span style="color:var(--accent)">Debashis Das</span></h1>
+        <p class="lead">I build performant and accessible web & mobile apps and websites. <span class="type" id="typed">Full‑stack Developer</span></p>
+
+        <p style="margin-top:12px;color:var(--muted)">I specialise in building clean, minimal interfaces and intuitive user experiences. Currently looking for new opportunities.</p>
+
+        <a class="cta" href="#projects">See projects</a>
+
+        <div style="margin-top:18px;display:flex;gap:8px;align-items:center">
+         <a class="btn outline" href="https://mail.google.com/mail/?view=cm&fs=1&to=dasdebashish069@gmail.com&su=Hello&body=Hey%20Debashish," target="_blank" rel="noopener noreferrer">Email me</a>
+          <a class="btn outline" href="https://github.com/DebashisDas01" target="_blank">GitHub</a>
+        </div>
+      </section>
+
+      <aside class="avatar fade-up" style="height:280px;width:260px;">
+        <div style="text-align:center">
+          <div style="font-size:12px;color:var(--muted)"><img src="assets/me.jpg" width="210" height="230" alt=""></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about" class="card fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">About</div>
+          <div style="color:var(--muted);font-size:13px">Hey! Debashis here.</div>
+        </div>
+      </div>
+      <p>Hello, Debashis here, I am a 3rd year BCA student at Siliguri Institute of Technology. I'm a software developer with a passion for creating web and mobile applications. I enjoy working with modern technologies and continuously learning new skills.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Skills</div>
+          <div style="color:var(--muted);font-size:13px">Technologies & tools</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="skill-list" id="skill-list">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">Flutter</span>
+          <span class="skill">Git</span>
+          <span class="skill">Node.js</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Projects</div>
+          <div style="color:var(--muted);font-size:13px">Selected work</div>
+        </div>
+      </div>
+
+      <div class="grid cols-3">
+        <article class="card project-card project fade-up">
+          <div class="meta">Project One</div>
+          <div class="desc">A short description: what it does and which tech you used.</div>
+          <div class="links">
+            <a class="btn outline" href="#" target="_blank">Live</a>
+            <a class="btn outline" href="#" target="_blank">Code</a>
+          </div>
+        </article>
+
+        <article class="card project-card project fade-up">
+          <div class="meta">Project Two</div>
+          <div class="desc">A short description: mobile app, features, platform.</div>
+          <div class="links">
+            <a class="btn outline" href="#" target="_blank">Playstore</a>
+            <a class="btn outline" href="#" target="_blank">Code</a>
+          </div>
+        </article>
+
+        <article class="card project-card project fade-up">
+          <div class="meta">Project Three</div>
+          <div class="desc">A short description: backend, APIs, performance highlights.</div>
+          <div class="links">
+            <a class="btn outline" href="#" target="_blank">Live</a>
+            <a class="btn outline" href="#" target="_blank">Code</a>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Experience</div>
+          <div style="color:var(--muted);font-size:13px">Where I've worked & freelance</div>
+        </div>
+      </div>
+
+      <div class="card timeline">
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <div class="role">Frontend Intern — Company X</div>
+            <div style="color:var(--muted);font-size:13px">Jun 2024 — Aug 2024</div>
+            <div style="margin-top:6px;color:var(--muted)">Worked on UI features and performance improvements.</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <div class="role">Freelance Developer</div>
+            <div style="color:var(--muted);font-size:13px">2023 — Present</div>
+            <div style="margin-top:6px;color:var(--muted)">Built websites and small apps for local clients.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Education</div>
+          <div style="color:var(--muted);font-size:13px">Academic background</div>
+        </div>
+      </div>
+      <div class="card timeline">
+        <div class="timeline-item">
+          <div class="dot"></div>
+          <div>
+            <div class="role">BCA / MCA — Siliguri Institute of Technology</div>
+            <div style="color:var(--muted);font-size:13px">2022 — Present</div>
+            <div style="margin-top:6px;color:var(--muted)">Relevant courses: Data Structures, DBMS, Software Engineering.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" class="fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Certificates</div>
+          <div style="color:var(--muted);font-size:13px">Selected certificates & courses</div>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">Database Management Essentials — <img src="assets/CERTIFICATE_LANDING_PAGE~PPFLJAW0OJ1F.jpeg" height="300" width="600" alt=""></div>
+        <div class="card">Introduction to Software Engineering— <img src="assets/CERTIFICATE_LANDING_PAGE~XWGZPVNT85YD.jpeg" height="300" width="600" alt=""></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Testimonials</div>
+          <div style="color:var(--muted);font-size:13px">What people say</div>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <div class="card testimonial">"Great to work with — delivered on time and with quality." — Mentor</div>
+        <div class="card testimonial">"Very professional and eager to learn." — Client</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade-up">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Contact</div>
+          <div style="color:var(--muted);font-size:13px">Get in touch</div>
+        </div>
+      </div>
+
+      <div class="card" style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <form id="contact-form">
+          <input id="name" placeholder="Your name" required />
+          <input id="email" placeholder="Your email" required />
+          <textarea id="message" placeholder="Message" required></textarea>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+
+        <div>
+          <div style="font-weight:700;margin-bottom:8px">Reach me</div>
+          <div style="color:var(--muted);margin-bottom:12px">Email: dasdebashish069@gmail.com</div>
+          <div style="color:var(--muted);margin-bottom:12px">Location: Siliguri, India</div>
+          <div style="color:var(--muted)">Links:</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a class="btn outline" href="https://www.linkedin.com/in/debashis-das-872b50197?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">LinkedIn</a>
+            <a class="btn outline" href="https://github.com/DebashisDas01" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built with ❤️ by Debashis Das.
+    </footer>
+  </div>
+
+  <script>
+    // THEME: Save theme preference and toggle
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('theme');
+      if(saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
+      function updateIcon(){
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀️' : '🌙';
+      }
+      btn.addEventListener('click', ()=>{
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? '' : 'dark';
+        if(next) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', next || 'light');
+        updateIcon();
+      });
+      updateIcon();
+    })();
+
+    // TYPED EFFECT (minimal)
+    (function(){
+      const el = document.getElementById('typed');
+      const words = ['Full‑stack Developer','Web Developer','Mobile Apps','Open‑source enthusiast'];
+      let w=0,i=0;
+      function type(){
+        const word = words[w];
+        el.textContent = word.slice(0,i);
+        i++;
+        if(i>word.length){
+          setTimeout(()=>{i=0;w=(w+1)%words.length;type();},1200);
+        } else setTimeout(type,80);
+      }
+      type();
+    })();
+
+    // Smooth scrolling for anchor links
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          const href = this.getAttribute('href');
+          if(href.length>1){
+            e.preventDefault();
+            document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+          }
+        })
+      })
+    })();
+
+    // Contact form (demo - replace with real backend or email service)
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message){
+        alert('Please fill all fields');return;
+      }
+      // For demo, open mail client
+      window.location.href = `mailto:${encodeURIComponent('your@email.com')}?subject=${encodeURIComponent('Portfolio message from '+name)}&body=${encodeURIComponent(message+'\n\nFrom: '+name+' ('+email+')')}`;
+    });
+
+    // Small enhancement: animate fade-up on scroll
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(ent=>{
+          if(ent.isIntersecting) ent.target.classList.add('in-view');
+        })
+      },{threshold:0.08});
+      document.querySelectorAll('.fade-up').forEach(el=>{obs.observe(el)});
+      // Apply CSS when in-view
+      const s = document.createElement('style');
+      s.textContent = '.fade-up.in-view{opacity:1;transform:none;transition:all .6s ease} .fade-up{opacity:0;transform:translateY(8px)}';
+      document.head.appendChild(s);
+    })();
+
+  </script>
+</body>
+</html>
